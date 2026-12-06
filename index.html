@@ -223,7 +223,7 @@
             {
                 findLessons: async function()
                 {
-                    let response=await fetch(this.siteLink+"/api/collection/lessons?search="+this.search);
+                    let response=await fetch(this.siteLink+"/api/collection/lessons?search="+this.search+"&teacher="+this.selected);
                     this.lessons=await response.json();
                 },
                 professor:function(id)
@@ -236,7 +236,7 @@
                 }, 
                 professor_filter: async function()
                 {
-                    let response=await fetch(this.siteLink+"/api/collection/lessons?search="+this.selected);
+                    let response=await fetch(this.siteLink+"/api/collection/lessons?search="+this.search+"&teacher="+this.selected);
                     this.lessons=await response.json();
                 },
                 add_cart: function(lesson)
