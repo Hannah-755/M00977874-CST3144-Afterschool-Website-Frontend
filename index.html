@@ -81,6 +81,7 @@
             </div>
 
             <div id="classContainer">
+                <div v-if="length_check" id="listContainer">
                 <div v-for="lesson in reorder" :key="lesson.id">
                     <div class="lessonBox">
                         <image v-bind:src="siteLink+'/images/'+lesson.subject+'.png'" class="lessonImage"></image>
@@ -107,6 +108,10 @@
                         </div>
                         <button v-on:click="add_cart(lesson)" v-bind:disabled="!(lesson.space>0)">Add to cart</button>
                     </div>
+                </div>
+                </div>
+                <div v-else>
+                    <h1>No lessons found!</h1>
                 </div>
             </div>
         </div>
@@ -363,6 +368,10 @@
             },
             computed:
             {
+                length_check:function()
+                {
+                    return this.lessons.length>0
+                },
                 reorder:function()
                 {
                     const sorts=((current,next)=>

@@ -111,6 +111,19 @@ header
     padding: 1em;
 }
 
+#listContainer
+{
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 1em;
+    flex-wrap: wrap;
+    width: 200%;
+    
+    padding: 1em;
+}
+
 .lessonBox
 {
     border:2px solid grey;
