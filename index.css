@@ -217,3 +217,23 @@ header
     width: auto;
     border-radius: 1em;
 }
+
+#details
+{
+    display:flex;
+    justify-content: space-evenly;
+}
+
+#details hr
+{
+    margin:2em;
+}
+
+#input, #confirmation
+{
+    border:2px solid grey;
+    border-radius: 2em;
+    flex-grow: 1;
+
+    padding: 1em;
+}

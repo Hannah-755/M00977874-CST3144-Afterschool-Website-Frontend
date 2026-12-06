@@ -30,7 +30,7 @@
                         <span class="fa-solid fa-cart-shopping"></span> Checkout
                     </button>
                     <div id="wallet">
-                        <p>Wallet: ${{calculateTotal}}</p>
+                        <p>Total: ${{calculateTotal}}</p>
                     </div>
                 </div>
             </div>
@@ -147,43 +147,51 @@
             <button v-on:click="empty_cart()" id="emptyCart"><strong>EMPTY CART</strong></button>
 
             <h1>Order Details:</h1>
-            <p>
-                <strong>First Name:</strong>
-                <input v-model.trim="order.firstName" v-on:input="canCheckout"/>
-            </p>
-            <p>
-                <strong>Last Name:</strong>
-                <input v-model.trim="order.lastName" v-on:input="canCheckout"/>
-            </p>
-
-            <p>
-                <strong>Phone Number:</strong>
-                <input v-model="order.phone" v-on:input="canCheckout"/>
-            </p>
-
-            <p>
-                <strong>Emirate:</strong>
-                <select v-model="order.emirate" v-on:change="canCheckout" class="form-control">
-                    <option disabled value="">Emirate</option>
-                    <option v-for="(emirate,key) in emirates"
-                    v-bind:value="emirate">{{emirate}}</option>
-                </select>
-            </p>
-
-            <p>
-                <strong>Address:</strong>
-                <input v-model="order.address" v-on:input="canCheckout"/>
-            </p>
-            
             <hr>
-            <h2>Confirm Details:</h2>
-            <p><strong>First Name:</strong> {{order.firstName}}</p>
-            <p><strong>Last Name:</strong> {{order.lastName}}</p>
-            <p><strong>Phone Number:</strong> {{order.phone}}</p>
 
-            <p><strong>Emirate:</strong> {{order.emirate}}</p>
-            <p><strong>Address:</strong> {{order.address}}</p>
+            <div id="details">
+                <div id="input">
+                    <h2>Input Details</h2>
+                    <p>
+                        <strong>First Name:</strong>
+                        <input v-model.trim="order.firstName" v-on:input="canCheckout"/>
+                    </p>
+                    <p>
+                        <strong>Last Name:</strong>
+                        <input v-model.trim="order.lastName" v-on:input="canCheckout"/>
+                    </p>
 
+                    <p>
+                        <strong>Phone Number:</strong>
+                        <input v-model="order.phone" v-on:input="canCheckout"/>
+                    </p>
+
+                    <p>
+                        <strong>Emirate:</strong>
+                        <select v-model="order.emirate" v-on:change="canCheckout" class="form-control">
+                            <option disabled value="">Emirate</option>
+                            <option v-for="(emirate,key) in emirates"
+                            v-bind:value="emirate">{{emirate}}</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <strong>Address:</strong>
+                        <input v-model="order.address" v-on:input="canCheckout"/>
+                    </p>
+                </div>
+                <hr>
+                <div id="confirmation">
+                    <h2>Confirm Details:</h2>
+                    <p><strong>First Name:</strong> {{order.firstName}}</p>
+                    <p><strong>Last Name:</strong> {{order.lastName}}</p>
+                    <p><strong>Phone Number:</strong> {{order.phone}}</p>
+
+                    <p><strong>Emirate:</strong> {{order.emirate}}</p>
+                    <p><strong>Address:</strong> {{order.address}}</p>
+                </div>
+            </div>
+            <h3><em v-text="error" id="error"></em></h3>
             <button v-bind:disabled="!checkoutCheck" v-on:click="submitForm">Submit</button>
         </div>
     </div>
@@ -222,6 +230,7 @@
                 },
                 sortBy: "subject",
                 orderBy: "asc",
+                error:"",
                 canOrder:false
             },
             methods:
@@ -292,6 +301,7 @@
                         {
                             if (this.order[key]==="")
                             {
+                                this.error="Please fill out all fields!";
                                 flagged=true;
                                 return
                             }
@@ -300,6 +310,7 @@
                                 let phoneCheck=/^[0-9]{10}$/
                                 if ((phoneCheck.test(this.order[key]))===false)
                                 {
+                                    this.error="Phone number should consist of only numbers, and have exactly 10 digits!";
                                     flagged=true;
                                     return;
                                 };
@@ -309,17 +320,18 @@
                                 let nameCheck=/^[a-z]+$/i
                                 if ((nameCheck.test(this.order[key]))===false)
                                 {
+                                    this.error="Names should consist of only letters!";
                                     flagged=true;
                                     return;
                                 };
                             }
                         }
                     );
+                    if (!flagged) this.error="";
                     this.canOrder=!flagged;
                 },
                 submitForm:async function()
                 {
-                    alert("Form submitted");
                     let response=await fetch(this.siteLink+"/api/collection/orders",
                     {
                         method: 'POST',
@@ -331,6 +343,8 @@
                         })
                     }).then
                     {
+                        alert("Order received! Thank you for shopping with us, "+this.order.firstName);
+
                         let lessonIds=this.cart.map(lesson=>
                         {
                             return {lesson:lesson._id,space:lesson.space,enrolment:lesson.enrolment}
@@ -362,6 +376,7 @@
                             this.order[key]="";
                         });
                         this.cart=[];
+                        this.total=0;
                         this.showProduct=false;
                     }
                 }
