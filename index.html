@@ -19,7 +19,10 @@
                 <h1 v-text="sitename"></h1>
             </div>
             <div id="banner">
-                <span v-if="!showProduct"><input type="text" v-model.trim="search" v-on:input="findLessons"></span>
+                <span v-if="!showProduct" id="searchSpan">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" v-model.trim="search" v-on:input="findLessons" placeholder="Search Lessons">
+                </span>
                 <span v-else></span>
                 <div id="corners">
                     <button id="checkout" v-on:click="showCheckout" v-bind:disabled="cartItemCount===0">
@@ -88,7 +91,7 @@
                         <hr>
                         <ul>
                             <li>Location: {{lesson.location}}</li>
-                            <li>Price: {{lesson.price}}</li>
+                            <li>Price: ${{lesson.price}}</li>
                             <li>Space: {{lesson.space}}</li>
                             <li>Professor: {{professor(lesson.teacherid)}}</li>
                         </ul>
@@ -110,16 +113,23 @@
 
         <div v-else id="checkoutContainer">
             <h1>Checkout</h1>
-            <ul v-for="product in cartShorten">
+            <ul v-for="product in cartShorten" id="shortenedCart">
                 <i v-bind:class="product.icon"></i>
                 <li class="checkoutItem">
-                    <h3>
-                        <i v-bind:class="product.details.icon"></i>
-                        {{product.details.subject}} x{{product.details.amount}}
-                    </h3>
-                    <em>Located at {{product.details.location}}, {{product.details.space}} seats available</em>
-                    <br>
-                    <em class="pricetag">${{product.details.price}}</em>
+                    <div class="shortenedInfo">
+                        <img v-bind:src="siteLink+'/images/'+product.details.subject+'.png'" class="cartImage">
+                        <span>
+                            <h3>
+                                <i v-bind:class="product.details.icon"></i>
+                                {{product.details.subject}} x{{product.details.amount}}
+                            </h3>
+                            <em>Located at {{product.details.location}}, {{product.details.space}} seats available</em>
+                            <br>
+                            <em>{{professor(product.details.teacher)}}</em>
+                            <br>
+                            <em class="pricetag">${{product.details.price}}</em>
+                        </span>
+                    </div>
                     <br>
                     <div class="removeOptions">
                         <button v-on:click="remove_cart(product)">Remove product</button>
@@ -387,7 +397,8 @@
                             location:product.location,
                             space:product.space,
                             price:product.price,
-                            icon:product.icon
+                            icon:product.icon,
+                            teacher:product.teacherid
                         };
                         return acc;
                     }, {});

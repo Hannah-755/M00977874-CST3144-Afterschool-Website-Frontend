@@ -67,6 +67,7 @@ header
     padding: 1em;
     display: flex;
     justify-content: space-between;
+    align-items: center;
 
     width:98%
 }
@@ -75,6 +76,11 @@ header
 {
     display: flex;
     gap: 1em;
+}
+
+#searchSpan ,#searchSpan input
+{
+    font-size: 20px;
 }
 
 #storeContainer
@@ -179,4 +185,22 @@ header
 #emptyCart
 {
     width: 100%;
+}
+
+#shortenedCart
+{
+    list-style-type: none;
+}
+
+.shortenedInfo
+{
+    display: flex;
+    gap: 1em;
+}
+
+.cartImage
+{
+    height: 150px;
+    width: auto;
+    border-radius: 1em;
 }
