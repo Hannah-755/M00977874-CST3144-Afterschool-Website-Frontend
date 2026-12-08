@@ -332,6 +332,7 @@
                 },
                 submitForm:async function()
                 {
+                    console.log(this.shorteene)
                     let response=await fetch(this.siteLink+"/api/collection/orders",
                     {
                         method: 'POST',
@@ -341,7 +342,9 @@
                             name: this.order.firstName + " " + this.order.lastName,
                             phone: this.order.phone,
                             address: this.order.emirate + ", " + this.order.address,
-                            order:this.cart.map(item => item._id)
+                            total:this.total,
+                            lessonids: this.cart.map(item=>item._id),
+                            space: Object.entries(this.shortened).map(([key,value])=>{return{id:key,space:value.amount}}),
                         })
                     }).then
                     {
