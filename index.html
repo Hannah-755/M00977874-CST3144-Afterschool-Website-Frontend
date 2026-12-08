@@ -339,6 +339,8 @@
                         body: JSON.stringify
                         ({
                             name: this.order.firstName + " " + this.order.lastName,
+                            phone: this.order.phone,
+                            address: this.order.emirate + ", " + this.order.address,
                             order:this.cart.map(item => item._id)
                         })
                     }).then
